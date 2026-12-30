@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La carte vivante — [MARQUE]</title>
+<meta name="claude:search" content="Maquette d'une carte de lots à vendre à Muanda, en RDC. Elle montre des parcelles coloriées par statut — disponible, réservé, vendu — la limite d'un parc marin, et un panneau donnant les coordonnées GPS des bornes d'un lot. Comprend des filtres par secteur, surface et étape de régularisation.">
+<meta name="description" content="Carte des lots de Muanda : polygones géoréférencés, statut disponible / réservé / vendu, coordonnées GPS des bornes et limites du Parc marin des mangroves.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<a class="saut-contenu" href="#principal">Aller au contenu</a>
+
+<div class="app-carte">
+
+  <div style="background:#10211F;color:#F7F4ED">
+    <div class="contenu" style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding-block:14px">
+      <a class="logo" href="index.html" style="color:#F7F4ED;margin-right:0">
+        <svg width="22" height="22" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+          <path d="M3 18 L10 7 L16 14 L20 10 L23 18 Z" stroke="#8FC4BC" stroke-width="1.6" stroke-linejoin="round"></path>
+          <path d="M1 21.5 H25" stroke="#E8A07E" stroke-width="1.6" stroke-linecap="round"></path>
+        </svg>
+        [MARQUE]
+      </a>
+      <span style="font-size:14px;color:#9FB6B0">Carte vivante · registre à jour au [JJ/MM/AAAA]</span>
+      <a href="prix.html" style="margin-left:auto;color:#F7F4ED;font-size:14px;font-weight:500;text-decoration:none;min-height:44px;display:inline-flex;align-items:center">Nos prix</a>
+      <a href="#aide" style="color:#F7F4ED;font-size:14px;font-weight:500;text-decoration:none;min-height:44px;display:inline-flex;align-items:center">Comment lire la carte</a>
+    </div>
+  </div>
+
+  <div class="app-carte__corps" id="principal">
+
+    <aside class="panneau">
+      <div>
+        <h1 style="margin:0 0 6px;font-family:var(--serif);font-size:28px;font-weight:400;line-height:1.15">[XX] lots sur le littoral de Muanda</h1>
+        <p style="margin:0;font-size:14px;line-height:1.6;color:var(--texte-2)">Chaque polygone est un relevé de géomètre, pas une estimation. Sélectionnez un lot pour voir ses bornes GPS.</p>
+      </div>
+
+      <form style="display:flex;flex-direction:column;gap:14px" action="#" method="get">
+        <div class="champ">
+          <label for="f-zone">Secteur</label>
+          <select id="f-zone" name="zone">
+            <option>Tous les secteurs</option>
+            <option>Muanda centre</option>
+            <option>Axe Muanda–Banana</option>
+            <option>Front de mer</option>
+            <option>Axe Muanda–Yema</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <div class="champ" style="flex:1 1 130px;min-width:0">
+            <label for="f-surface">Surface min.</label>
+            <select id="f-surface" name="surface">
+              <option>1 hectare</option><option>750 m² (30 × 25)</option><option>400 m² (20 × 20)</option><option>Toutes tailles</option>
+            </select>
+          </div>
+          <div class="champ" style="flex:1 1 130px;min-width:0">
+            <label for="f-budget">Budget max.</label>
+            <select id="f-budget" name="budget">
+              <option>[XX XXX] $</option><option>[XX XXX] $</option><option>Sans limite</option>
+            </select>
+          </div>
+        </div>
+        <fieldset>
+          <legend>Étape de régularisation atteinte</legend>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <label class="case"><input type="checkbox" checked> Acte légalisé + bornage posé</label>
+            <label class="case"><input type="checkbox"> Contrat de location signé</label>
+            <label class="case"><input type="checkbox"> Certificat d'enregistrement</label>
+          </div>
+        </fieldset>
+      </form>
+
+      <div style="border-top:1px solid var(--ligne);padding-top:20px">
+        <h2 style="margin:0 0 12px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--texte-2);font-weight:600">Ventes à proximité</h2>
+        <p style="margin:0 0 14px;font-size:14px;line-height:1.6;color:var(--texte-2)">Les transactions que nous avons nous-mêmes conclues dans ce secteur, avec leur date. Nous ne publions pas les ventes d'autres opérateurs.</p>
+        <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px">
+          <li style="display:flex;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid #EFEADF">
+            <span style="font-size:14px;line-height:1.45">Lot A-07 · 600 m²<br><span style="color:var(--texte-2)">[MM/AAAA]</span></span>
+            <span style="font-size:15px;font-weight:600;white-space:nowrap">[XX] $/m²</span>
+          </li>
+          <li style="display:flex;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid #EFEADF">
+            <span style="font-size:14px;line-height:1.45">Lot A-11 · 450 m²<br><span style="color:var(--texte-2)">[MM/AAAA]</span></span>
+            <span style="font-size:15px;font-weight:600;white-space:nowrap">[XX] $/m²</span>
+          </li>
+          <li style="display:flex;justify-content:space-between;gap:12px">
+            <span style="font-size:14px;line-height:1.45">Lot C-02 · 1 200 m²<br><span style="color:var(--texte-2)">[MM/AAAA]</span></span>
+            <span style="font-size:15px;font-weight:600;white-space:nowrap">[XX] $/m²</span>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="zone-carte">
+      <svg viewBox="0 0 900 700" role="img" aria-label="Carte du littoral de Muanda avec les lots disponibles, réservés et vendus, la limite du Parc marin des mangroves et le chantier du port de Banana">
+        <rect width="900" height="700" fill="#EFEADF"></rect>
+
+        <path d="M0 470 C 160 440, 290 530, 450 500 S 760 420, 900 456 L900 700 L0 700 Z" fill="#CBDCD8"></path>
+        <path d="M0 470 C 160 440, 290 530, 450 500 S 760 420, 900 456" stroke="#0E6B63" stroke-width="2" fill="none"></path>
+        <text x="620" y="620" font-family="Inter, sans-serif" font-size="17" font-weight="600" fill="#2C6560" letter-spacing="3">OCÉAN ATLANTIQUE</text>
+
+        <path d="M0 520 C 110 505, 180 560, 300 545 L320 700 L0 700 Z" fill="#B7CCC4"></path>
+        <path d="M30 560 L250 540 L285 665 L55 684 Z" fill="none" stroke="#10211F" stroke-width="2.4" stroke-dasharray="9 7"></path>
+        <text x="62" y="612" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#10211F">PARC MARIN</text>
+        <text x="62" y="632" font-family="Inter, sans-serif" font-size="12.5" fill="#24433E">non constructible</text>
+
+        <path d="M60 60 C 240 150, 400 130, 540 210 S 800 330, 880 380" stroke="#8A8577" stroke-width="9" fill="none" stroke-linecap="round"></path>
+        <path d="M60 60 C 240 150, 400 130, 540 210 S 800 330, 880 380" stroke="#EFEADF" stroke-width="2" fill="none" stroke-dasharray="11 11"></path>
+        <text x="96" y="92" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#4A463C">RN1 → Boma</text>
+
+        <path d="M500 196 C 560 280, 640 340, 735 392" stroke="#8A8577" stroke-width="6" fill="none" stroke-linecap="round"></path>
+        <text x="560" y="300" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#4A463C" transform="rotate(34 560 300)">Axe Muanda–Yema</text>
+
+        <circle cx="330" cy="200" r="9" fill="#10211F"></circle>
+        <text x="348" y="205" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#10211F">Muanda</text>
+
+        <rect x="742" y="392" width="118" height="54" fill="#1D5B7A" opacity="0.18" stroke="#1D5B7A" stroke-width="2"></rect>
+        <text x="752" y="414" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#174A63">Port de Banana</text>
+        <text x="752" y="432" font-family="Inter, sans-serif" font-size="11.5" fill="#174A63">phase 1 — début 2027</text>
+
+        <rect x="150" y="235" width="86" height="60" fill="#0E6B63" opacity=".9"></rect>
+        <rect x="244" y="248" width="86" height="60" fill="#0E6B63" opacity=".9"></rect>
+        <rect x="338" y="262" width="86" height="60" fill="#B9B4A8"></rect>
+        <rect x="432" y="282" width="86" height="60" fill="#C4603A" opacity=".94"></rect>
+        <rect x="150" y="305" width="86" height="60" fill="#B9B4A8"></rect>
+        <rect x="244" y="318" width="86" height="60" fill="#0E6B63" opacity=".9"></rect>
+        <rect x="338" y="332" width="86" height="60" fill="#0E6B63" opacity=".9"></rect>
+        <rect x="432" y="352" width="86" height="60" fill="#B9B4A8"></rect>
+        <rect x="526" y="312" width="86" height="60" fill="#0E6B63" opacity=".9"></rect>
+        <rect x="620" y="340" width="86" height="60" fill="#C4603A" opacity=".94"></rect>
+        <text x="162" y="270" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#fff">A-07</text>
+        <text x="256" y="283" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#fff">A-09</text>
+        <text x="350" y="297" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#3B3A33">A-11</text>
+        <text x="444" y="317" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#fff">B-03</text>
+        <text x="538" y="347" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#fff">B-14</text>
+
+        <rect x="526" y="312" width="86" height="60" fill="none" stroke="#10211F" stroke-width="3.5"></rect>
+        <circle cx="526" cy="312" r="4.5" fill="#10211F"></circle>
+        <circle cx="612" cy="312" r="4.5" fill="#10211F"></circle>
+        <circle cx="526" cy="372" r="4.5" fill="#10211F"></circle>
+        <circle cx="612" cy="372" r="4.5" fill="#10211F"></circle>
+
+        <path d="M40 668 H140" stroke="#4A463C" stroke-width="2.5"></path>
+        <path d="M40 662 V674 M140 662 V674" stroke="#4A463C" stroke-width="2.5"></path>
+        <text x="148" y="674" font-family="Inter, sans-serif" font-size="12.5" fill="#4A463C">1 km</text>
+      </svg>
+
+      <div class="legende-flottante">
+        <span style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--texte-2)">Légende</span>
+        <span><i style="background:#0E6B63"></i>Disponible</span>
+        <span><i style="background:#C4603A"></i>Réservé</span>
+        <span><i style="background:#B9B4A8"></i>Vendu</span>
+        <span><i style="border:2px dashed #10211F"></i>Zone protégée</span>
+      </div>
+
+      <div class="fiche-flottante">
+        <div style="padding:18px 20px;border-bottom:1px solid #EFEADF">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+            <h2 style="margin:0;font-size:20px;font-weight:600">Lot B-14</h2>
+            <span class="badge badge--dispo">Disponible</span>
+          </div>
+          <p style="margin:8px 0 0;font-size:14px;color:var(--texte-2);line-height:1.5">750 m² · front de mer, 2<sup>e</sup> ligne · accès par piste latéritique</p>
+        </div>
+
+        <div style="padding:16px 20px;border-bottom:1px solid #EFEADF;background:var(--sable)">
+          <span style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--texte-2)">Bornes (WGS 84)</span>
+          <div class="coordonnees">
+            <span>N-O −5.9[XXX], 12.3[XXX]</span>
+            <span>N-E −5.9[XXX], 12.3[XXX]</span>
+            <span>S-O −5.9[XXX], 12.3[XXX]</span>
+            <span>S-E −5.9[XXX], 12.3[XXX]</span>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+            <button class="btn btn--ligne" type="button" style="min-height:40px;padding:0 14px;font-size:13.5px;border-color:#0E6B63;color:#0E6B63">Copier les coordonnées</button>
+            <a class="btn btn--ligne" href="#" style="min-height:40px;padding:0 14px;font-size:13.5px">Ouvrir dans Maps</a>
+          </div>
+        </div>
+
+        <div style="padding:16px 20px;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">
+            <span style="font-size:14px;color:var(--texte-2)">Prix</span>
+            <span style="font-size:21px;font-weight:600">[XX XXX] $ <span style="font-size:13px;font-weight:400;color:var(--texte-2)">· [XX] $/m²</span></span>
+          </div>
+          <div style="display:flex;gap:9px;align-items:center;font-size:13.5px">
+            <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#0E6B63"></circle><path d="M6 10.5 L8.8 13.2 L14 7.6" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            Acte légalisé · borné · étape 4 sur 7
+          </div>
+          <a class="btn btn--encre btn--bloc" href="fiche.html">Voir le dossier complet</a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="aide" style="background:#fff;border-top:1px solid var(--ligne);padding:22px 0">
+    <div class="contenu">
+      <p style="margin:0;font-size:14px;line-height:1.65;color:var(--texte-2);max-width:980px">
+        <strong style="color:var(--encre)">Ce que la carte ne fait pas :</strong> elle n'affiche ni compte à rebours, ni « 7 personnes regardent ce lot ». Les seuls chiffres publiés — lots restants, ventes à proximité, dates — sortent du registre du bureau de Muanda et sont horodatés. Si un lot change de statut, la carte change le jour même.
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// Maquette : aucun formulaire n'a de destination. On empêche la navigation et on le dit.
+document.addEventListener('submit', function (e) {
+  e.preventDefault();
+  var f = e.target, m = f.querySelector('[data-msg]');
+  if (!m) {
+    m = document.createElement('p');
+    m.setAttribute('data-msg', '');
+    m.style.cssText = 'margin:12px 0 0;font-size:14px;line-height:1.5;color:#A94C2A;font-weight:600';
+    f.appendChild(m);
+  }
+  m.textContent = "Maquette : ce formulaire n'est pas encore relié. Passez par WhatsApp en attendant.";
+});
+</script>
+</body>
+</html>
